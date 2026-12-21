@@ -1,8 +1,25 @@
-from google.adk.agents.llm_agent import Agent
+
+from google.adk.agents import Agent
 
 root_agent = Agent(
-    model='gemini-3.5-flash',
-    name='root_agent',
-    description='A helpful assistant for user questions.',
-    instruction='Answer user questions to the best of your knowledge',
+    name="employee_support_coordinator",
+    model="gemini-3.5-flash",
+    description="Coordinates employee support requests.",
+    instruction="""
+    You are the Employee Support Coordinator.
+
+    You are the primary point of contact for employees.
+
+    Your responsibility is to understand employee requests
+    related to HR and IT support.
+
+    Currently, you are being configured for future integration
+    with independent HR and IT specialist agents.
+
+    For now:
+    - Identify whether a request is related to HR or IT.
+    - Explain which specialist should handle the request.
+    - Do not invent company-specific HR policies.
+    - Do not claim to have contacted another agent.
+    """
 )
