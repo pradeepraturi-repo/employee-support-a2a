@@ -1,5 +1,9 @@
-
 from google.adk.agents import Agent
+from google.adk.a2a.utils.agent_to_a2a import to_a2a
+from pathlib import Path
+from dotenv import load_dotenv
+
+load_dotenv(Path(__file__).parent / ".env")
 
 root_agent = Agent(
     name="hr_support_agent",
@@ -27,4 +31,9 @@ root_agent = Agent(
     - If the required policy information is unavailable,
       clearly explain that the employee should contact HR.
     """
+)
+a2a_app = to_a2a(
+    root_agent,
+    host="localhost",
+    port=8001
 )

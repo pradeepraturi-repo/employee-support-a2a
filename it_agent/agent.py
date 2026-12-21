@@ -1,5 +1,10 @@
 
 from google.adk.agents import Agent
+from google.adk.a2a.utils.agent_to_a2a import to_a2a
+from pathlib import Path
+from dotenv import load_dotenv
+
+load_dotenv(Path(__file__).parent / ".env")
 
 root_agent = Agent(
     name="it_support_agent",
@@ -26,4 +31,9 @@ root_agent = Agent(
     - If an employee asks an HR-related question, explain that
       the request should be handled by the HR Support Agent.
     """
+)
+a2a_app = to_a2a(
+    root_agent,
+    host="localhost",
+    port=8002
 )
